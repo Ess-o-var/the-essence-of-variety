@@ -1,8 +1,8 @@
 .dark-theme {
   --bg-page: url("../assets/decoration/bg.png") top/cover no-repeat;
 
-  --bg-topbar: #11141a;
-  --bg-navigation: #1d1f24;
+  --bg-topbar: #0f1116;
+  --bg-navigation: #181a1f;
   --bg-about-me: #09090aa9;
   --bg-project-title: #0b0c0f;
   --bg-project: #09090ac9;

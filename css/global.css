@@ -30,7 +30,7 @@
   --c-accent-04: #d4dd82;
   --c-accent-05: #5a6937;
   --c-dark-01: #09090a;
-  --c-dark-02: #24303f;
+  --c-dark-02: #2a3a4d;
   --c-mid: #bdbdbd;
   --c-light-01: #eceae5;
   --c-light-02: #fffdf6;
@@ -170,7 +170,8 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  border-bottom: var(--b-dark);
+  border: var(--b-dark);
+  border-top: none;
   filter: drop-shadow(var(--shadow-01));
 }
 .topbar__menu {
@@ -240,6 +241,8 @@
 }
 
 .about-me, .project {
+  contain: paint;
+  
   > * + * {
     margin: 0 var(--project-padding);
   }
@@ -682,8 +685,8 @@
   position: fixed;
   top: 0;
   z-index: -2;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   background: var(--bg-page);
   filter: var(--blur);
 }
@@ -713,7 +716,6 @@
   width: var(--side-decor-width);
   height: 100%;
   background: var(--bg-side-decor);
-  border-right: var(--b-dark);
 }
 .side-decor--left {
   left: 0;
