@@ -28,9 +28,9 @@
   --c-accent-02: #e7ba3d;
   --c-accent-03: #3f865a;
   --c-accent-04: #d4dd82;
-  --c-accent-05: #5a6937;
+  --c-accent-05: #4c5c26;
   --c-dark-01: #09090a;
-  --c-dark-02: #2a3a4d;
+  --c-dark-02: #233041;
   --c-mid: #bdbdbd;
   --c-light-01: #eceae5;
   --c-light-02: #fffdf6;
@@ -170,8 +170,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  border: var(--b-dark);
-  border-top: none;
+  border-bottom: var(--b-dark);
   filter: drop-shadow(var(--shadow-01));
 }
 .topbar__menu {
@@ -730,7 +729,7 @@
   width: 100%;
   height: var(--frame-height);
   margin: var(--padding-xsmall) 0;
-  opacity: 0.25;
+  opacity: 0.15;
   pointer-events: none;
   user-select: none;
 }
