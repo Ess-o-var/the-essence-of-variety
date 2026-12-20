@@ -157,10 +157,11 @@
 */
 
 .site-content {
+  z-index: 1;
   display: flex;
   flex-direction: column;
   width: 100vw;
-  min-height: 100dvh;
+  min-height: 100vh;
   font-family: var(--default-font);
   color: var(--text-color);
 }
@@ -241,7 +242,7 @@
 }
 
 .about-me, .project {
-  contain: content;
+  contain: paint;
 
   > * + * {
     margin: 0 var(--project-padding);
@@ -749,7 +750,6 @@
 
 .flower {
   position: absolute;
-  z-index: -1;
   margin: 0;
   opacity: 0.075;
   pointer-events: none;
