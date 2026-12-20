@@ -24,29 +24,36 @@
     #COLOUR
   =================================
   */
-  --c-accent-01: #e47316;
+  --c-accent-01: #dd6e13;
   --c-accent-02: #e7ba3d;
-  --c-accent-03: #2f805e;
+  --c-accent-03: #3f865a;
   --c-accent-04: #d4dd82;
-  --c-accent-05: #54662b;
+  --c-accent-05: #5a6937;
   --c-dark-01: #09090a;
-  --c-dark-02: #28382f;
-  --c-mid: #d8cfb5;
+  --c-dark-02: #24303f;
+  --c-mid: #bdbdbd;
   --c-light-01: #eceae5;
   --c-light-02: #fffdf6;
-  --c-markup: #b4d1b8;
-  --c-open: #43b13f;
+  --c-markup: #a9c9b5;
+  --c-open: #63b64f;
   --c-queue: #ccb13b;
-  --c-closed: #ce3b28;
+  --c-closed: #e44631;
 
   --transparent-01: #000000ec;
   --transparent-02: #0000002d;
 
   --bg-btn-active: color-mix(var(--transparent-02), var(--c-accent-01) 25%);
   --bg-divider: url("../assets/decoration/essovar_divider.png") center/contain repeat-x;
-  --bg-side-decor: var(--transparent-01) url("../assets/decoration/essovar_sides.png") center/contain repeat-y;
+  --bg-side-decor: black url("../assets/decoration/essovar_sides.png") center/contain repeat-y;
   --bg-frame-fancy: url("../assets/decoration/essovar_frame_fancy.png") repeat-x;
   --bg-frame-basic: url("../assets/decoration/essovar_frame_basic.png") repeat-x;
+
+  --b-dark: 1px solid var(--c-dark-02);
+  --b-focus: 2px inset var(--c-accent-01);
+  --b-btn: 1px outset var(--transparent-01);
+  --b-width-artwork: 1px;
+  --b-divider: 1px solid var(--c-accent-05);
+  --b-divider-vertical: var(--c-accent-03);
 
   /*
   =================================
@@ -61,6 +68,7 @@
   --size-xbig: 10rem;
 
   --side-decor-width: 11vw;
+  --frame-height: 1rem;
 
 
   /*
@@ -73,11 +81,8 @@
   --padding-small: 0.5rem;
   --padding-medium: 1rem;
   --padding-big: 1.25rem;
-  --padding-xbig: 2.25rem;
+  --padding-xbig: 3rem;
 
-  --project-padding: var(--padding-big);
-  --project-margin: 0 var(--padding-big) var(--padding-xbig);
-  --project-gap: var(--padding-medium);
   --img-gap: var(--padding-xsmall);
   --x-btn-position: var(--padding-big);
 
@@ -88,7 +93,7 @@
   =================================
   */
 
-  --h1-size: 3rem;
+  --h1-size: 2.8rem;
   --h2-size: 1.7rem;
   --h3-size: 1.3rem;
 
@@ -108,16 +113,8 @@
   --dropdown-open: " ▾" / "";
   --dropdown-closed: " ◂" / "";
 
-  --b-dark: 1px solid var(--c-dark-01);
-  --b-colour: 1px solid var(--c-dark-02);
-  --b-focus: 2px inset var(--c-accent-01);
-  --b-btn: 1px outset var(--transparent-01);
-  --b-width-artwork: 1px;
-  --b-divider: 1px solid var(--c-accent-05);
-  --b-divider-vertical: var(--c-accent-03);
-
   --corners-size: 8px;
-  --corners-01: calc(var(--corners-size) / 2);
+  --corners-01: calc(var(--corners-size) * 2);
   --corners-02: var(--corners-size) 0 var(--corners-size) 0;
   --corners-03: var(--corners-size) 0 0 var(--corners-size);
   --corners-04: 0 var(--corners-size) var(--corners-size) 0;
@@ -125,7 +122,7 @@
   
   --shadow-01: 0 4px 3px var(--transparent-02);
   --shadow-02: -2px 2px 2px var(--transparent-02);
-  --blur: blur(3px);
+  --blur: blur(2px);
 
   --speed-slow: 1.5s;
   --speed-normal: 0.2s;
@@ -164,7 +161,6 @@
   flex-direction: column;
   width: 100vw;
   min-height: 100dvh;
-  background: var(--bg-page);
   font-family: var(--default-font);
   color: var(--text-color);
 }
@@ -183,13 +179,12 @@
   gap: var(--padding-medium);
   padding: var(--padding-small) var(--padding-medium);
   background-color: var(--bg-topbar);
-  border-bottom: var(--b-colour);
   list-style: none;
 }
 .topbar__link {
-  color: var(--c-accent-01);
+  color: var(--c-accent-04);
   text-underline-offset: var(--padding-xsmall);
-  text-decoration-color: var(--c-markup);
+  text-decoration-color: var(--c-accent-03);
 }
 
 .navigation {
@@ -228,17 +223,13 @@
 .about-me {
   background-color: var(--bg-about-me);
   border-bottom: var(--b-dark);
-  backdrop-filter: var(--blur);
 }
-
 
 .project {
   margin: var(--project-margin);
   background-color: var(--bg-project);
   border: var(--b-dark);
   border-radius: var(--corners-01);
-  backdrop-filter: var(--blur);
-  contain: content;
 }
 .project__section {
   position: relative;
@@ -250,6 +241,8 @@
 }
 
 .about-me, .project {
+  contain: content;
+
   > * + * {
     margin: 0 var(--project-padding);
   }
@@ -262,6 +255,7 @@
   align-items: center;
   padding: var(--padding-xbig) var(--padding-big);
   background-color: var(--bg-topbar);
+  border-top: var(--b-dark);
   color: var(--text-light);
 }
 
@@ -680,6 +674,23 @@
   content: "" !important;
 }
 
+
+/*
+=================================
+  #DECORATIONS
+=================================
+*/
+
+.site-background {
+  position: fixed;
+  top: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-page);
+  filter: var(--blur);
+}
+
 .divider {
   margin: var(--padding-big) calc(var(--project-padding) / 1.5);
   border: none;
@@ -705,20 +716,22 @@
   width: var(--side-decor-width);
   height: 100%;
   background: var(--bg-side-decor);
+  border-right: var(--b-dark);
 }
 .side-decor--left {
   left: 0;
 }
 .side-decor--right {
   right: 0;
+  scale: -1 1;
 }
 
 
 .frame {
   width:100%;
-  height: var(--size-xsmall);
+  height: var(--frame-height);
   margin: var(--padding-xsmall) 0;
-  opacity: 0.2;
+  opacity: 0.25;
   pointer-events: none;
   user-select: none;
 }
@@ -738,12 +751,9 @@
   position: absolute;
   z-index: -1;
   margin: 0;
-  opacity: 0.11;
+  opacity: 0.075;
   pointer-events: none;
   user-select: none;
-}
-.flower:first-of-type {
-  margin-top: var(--padding-medium);
 }
 .flower--bottom-left {
   bottom: 0;

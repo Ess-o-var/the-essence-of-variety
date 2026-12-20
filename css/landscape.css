@@ -3,9 +3,9 @@
   :root {
     font-size: 16px;
 
-    --h1-size: 2.5rem;
-    --h2-size: 1.6rem;
-    --h3-size: 1.4rem;
+    --project-padding: var(--padding-big);
+    --project-margin: 0 var(--padding-xbig);
+    --project-gap: var(--padding-medium);
   }
 
   .main-content, .topbar {
@@ -17,7 +17,8 @@
 /* Phone Landscape */
 @media (max-width: 950px) and (max-height: 420px) {
   :root {
-    --project-padding: var(--padding-medium);
+    font-size: 15px;
+
     --project-margin: 0 var(--padding-small) var(--padding-xbig);
     --project-gap: var(--padding-small);
   }

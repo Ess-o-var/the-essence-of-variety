@@ -190,6 +190,7 @@ for(let i = 0; i < headings.length; i++) {
 window.onload = () => {
   for (img of document.querySelectorAll("img")) {
     img.draggable = false;
+    img.loading = "lazy";
   }
   for (dropdown of document.querySelectorAll(".heading-3--dropdown")) {
     dropdown.tabIndex = 0;
