@@ -687,7 +687,7 @@
   top: 0;
   z-index: -2;
   width: 100%;
-  height: 115lvh;
+  height: calc(100vh + 60px);
   background: var(--bg-page);
   filter: var(--blur);
 }
